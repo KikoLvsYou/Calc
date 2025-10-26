@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <title>Calculadora Fixe</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 20px; }
+    input, select, button { margin: 4px; padding: 6px; }
+    #linha { display: flex; align-items: center; gap: 5px; }
+    #out { min-width: 60px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h3>Calculadora Muito Boa</h3>
+  <div id="linha">
+    <input id="n1" type="number" placeholder="Mete aqui um número!">
+    <select id="op">
+        <option value="+">+ (Soma)</option>
+        <option value="-">- (Subtração)</option>
+        <option value="*">* (Multiplicação)</option>
+        <option value="/">/ (Divisão)</option>
+    </select>
+
+    <input id="n2" type="number" placeholder="Aqui outro!">
+    <button id="go">=</button>
+    <div id="out"></div>
+  </div>
+
+  <script>
+    document.getElementById('go').addEventListener('click', function() {
+      var a = Number(document.getElementById('n1').value) || 0;
+      var b = Number(document.getElementById('n2').value) || 0;
+      var op = document.getElementById('op').value;
+      var r;
+      if (op === '+') r = a + b;
+      else if (op === '-') r = a - b;
+      else if (op === '*') r = a * b;
+      else if (op === '/') r = b !== 0 ? a / b : 'Error';
+      document.getElementById('out').textContent = r;
+      console.log(r);
+    });
+  </script>
+</body>
+</html>
